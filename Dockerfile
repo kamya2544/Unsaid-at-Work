@@ -12,7 +12,7 @@ FROM nginx:stable-alpine
 COPY --from=build /app/dist /usr/share/nginx/html
 # Custom Nginx config to handle SPA routing if needed
 RUN echo 'server { \
-    listen 80; \
+    listen 7860; \
     location / { \
         root /usr/share/nginx/html; \
         index index.html index.htm; \
@@ -20,5 +20,5 @@ RUN echo 'server { \
     } \
 }' > /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+EXPOSE 7860
 CMD ["nginx", "-g", "daemon off;"]
